@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="The Archive — NBSC Course Output Archiver prototype">
+  <title>The Archive | NBSC Course Output Archiver</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" data-page="home" aria-label="The Archive home">
+      <span class="brand-mark">A</span>
+      <span><strong>THE ARCHIVE</strong><small>NBSC COURSE OUTPUT ARCHIVER</small></span>
+    </a>
+    <nav class="desktop-nav" aria-label="Main navigation">
+      <button class="nav-link active" data-page="home">Home</button>
+      <button class="nav-link" data-page="browse">Browse Archive</button>
+      <button class="nav-link" data-page="about">About</button>
+    </nav>
+    <div class="top-actions">
+      <span id="user-indicator" class="user-indicator">Public visitor</span>
+      <button class="button button-outline button-small" id="account-button">Sign in</button>
+      <button class="menu-toggle" id="menu-toggle" aria-label="Open navigation">☰</button>
+    </div>
+  </header>
+
+  <main>
+    <section id="home-page" class="page active">
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">NORTHERN BUKIDNON STATE COLLEGE</p>
+          <h1>Knowledge should<br><em>never be forgotten.</em></h1>
+          <p class="hero-description">A shared repository of academic work, ideas, and discoveries—preserved for the students who come next.</p>
+          <div class="hero-actions">
+            <button class="button button-light" data-page="browse">Explore the archive <span>↗</span></button>
+            <button class="button button-ghost" id="hero-submit">Contribute an output</button>
+          </div>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+          <div class="archive-symbol"><span> A </span><small>NBSC</small></div>
+          <div class="floating-card card-one"><span class="file-icon">PDF</span><span>Research paper</span></div>
+          <div class="floating-card card-two"><span class="file-icon code-icon">{ }</span><span>Programming project</span></div>
+          <div class="floating-card card-three"><span class="file-icon slide-icon">▤</span><span>Presentation</span></div>
+        </div>
+      </section>
+
+      <section class="stats-strip">
+        <div><strong id="stat-outputs">0</strong><span>Published outputs</span></div>
+        <div><strong id="stat-institutes">3</strong><span>Institutes represented</span></div>
+        <div><strong id="stat-years">4</strong><span>Academic years</span></div>
+        <div><strong>Open</strong><span>Public discovery</span></div>
+      </section>
+
+      <section class="section-block">
+        <div class="section-heading">
+          <div><p class="eyebrow">DISCOVER</p><h2>Explore academic work.</h2><p class="muted">Find projects, research, and course outputs from across NBSC.</p></div>
+          <button class="text-button" data-page="browse">Browse all outputs ↗</button>
+        </div>
+        <div class="category-grid" id="category-grid">
+          <button class="category-tile" data-category="Research"><span class="category-symbol">⌕</span><strong>Research</strong><small>Theses, papers, studies</small></button>
+          <button class="category-tile" data-category="Programming"><span class="category-symbol">{ }</span><strong>Programming</strong><small>Systems, apps, websites</small></button>
+          <button class="category-tile" data-category="Creative"><span class="category-symbol">✳</span><strong>Creative works</strong><small>Design, media, visuals</small></button>
+          <button class="category-tile" data-category="Documentation"><span class="category-symbol">▤</span><strong>Documentation</strong><small>Reports, manuals, guides</small></button>
+        </div>
+      </section>
+
+      <section class="section-block tinted">
+        <div class="section-heading">
+          <div><p class="eyebrow">COMMUNITY PICKS</p><h2>Top-rated outputs.</h2><p class="muted">Works visitors found useful and worth revisiting.</p></div>
+          <button class="text-button" data-page="browse">See rankings ↗</button>
+        </div>
+        <div class="output-grid" id="featured-grid"></div>
+      </section>
+
+      <section class="section-block">
+        <div class="section-heading">
+          <div><p class="eyebrow">RECENTLY PRESERVED</p><h2>Recently added.</h2><p class="muted">Explore the latest approved contributions.</p></div>
+        </div>
+        <div class="output-grid" id="recent-grid"></div>
+      </section>
+      <section class="cta-band">
+        <div><p class="eyebrow">MAKE YOUR WORK COUNT</p><h2>Your output can help someone else's next idea.</h2></div>
+        <button class="button button-light" id="cta-submit">Submit an academic output ↗</button>
+      </section>
+    </section>
+
+    <section id="browse-page" class="page">
+      <section class="page-intro">
+        <p class="eyebrow">THE REPOSITORY</p><h1>Browse the archive.</h1>
+        <p>Discover academic works by keyword, institute, program, subject, or academic period.</p>
+      </section>
+      <div class="browse-layout">
+        <aside class="filter-panel">
+          <div class="filter-title"><strong>Refine results</strong><button id="clear-filters" class="text-button">Clear</button></div>
+          <label>Output category<select id="filter-category"><option value="">All categories</option><option>Research</option><option>Programming</option><option>Creative</option><option>Documentation</option><option>Presentation</option><option>Other</option></select></label>
+          <label>Institute<select id="filter-institute"><option value="">All institutes</option><option>Institute of Computer Studies</option><option>Institute of Business Management</option><option>Institute of Teacher Education</option></select></label>
+          <label>Academic year<select id="filter-year"><option value="">All academic years</option><option>2026–2027</option><option>2025–2026</option><option>2024–2025</option></select></label>
+          <label>Sort by<select id="sort-by"><option value="featured">Featured</option><option value="rating">Highest rated</option><option value="newest">Recently added</option><option value="views">Most viewed</option></select></label>
+          <div class="filter-note"><strong>Archive note</strong><p>Only approved outputs are shown in the public repository.</p></div>
+        </aside>
+        <section class="results-area">
+          <div class="search-row"><div class="search-box"><span>⌕</span><input id="search-input" type="search" placeholder="Search titles, authors, subjects, keywords..."></div><span id="result-count" class="muted small"></span></div>
+          <div id="browse-grid" class="output-grid"></div>
+          <div id="empty-state" class="empty-state hidden"><span>⌕</span><h3>No outputs found</h3><p>Try another keyword or clear some filters.</p></div>
+        </section>
+      </div>
+    </section>
+
+    <section id="about-page" class="page">
+      <section class="page-intro"><p class="eyebrow">ABOUT THE PROJECT</p><h1>Academic work,<br>with a longer life.</h1><p>The Archive is a proposed institutional repository for preserving and sharing academic outputs produced across Northern Bukidnon State College.</p></section>
+      <section class="about-content">
+        <div><p class="eyebrow">OUR PURPOSE</p><h2>From course submission to shared knowledge.</h2><p class="muted">Academic work should not become difficult to find once a semester ends. The Archive aims to preserve approved student and faculty outputs in one organized, searchable space that future learners can explore and reference.</p></div>
+        <div class="purpose-list"><article><b>01 / PRESERVE</b><p>Keep academic outputs accessible beyond their original course period.</p></article><article><b>02 / ORGANIZE</b><p>Arrange works by institute, program, subject, category, and academic year.</p></article><article><b>03 / SHARE</b><p>Make approved academic works discoverable to the wider learning community.</p></article><article><b>04 / RECOGNIZE</b><p>Give visitors ways to rate, comment on, and commend published works.</p></article></div>
+      </section>
+      <div class="disclaimer"><strong>Prototype notice</strong><p>This is a local demonstration using sample records. Google Classroom connectivity, institutional authentication, and production hosting are not active in this version.</p></div>
+    </section>
+
+    <section id="admin-page" class="page">
+      <section class="page-intro"><p class="eyebrow">MANAGEMENT</p><h1>Archive administration.</h1><p>Review submissions and manage the prototype's sample repository.</p></section>
+      <div class="admin-summary" id="admin-summary"></div>
+      <div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>Output</th><th>Submitted by</th><th>Category</th><th>Status</th><th>Action</th></tr></thead><tbody id="submission-rows"></tbody></table></div>
+      <p class="muted small">Demo administrator access is simulated. Do not use real student information in this prototype.</p>
+    </section>
+  </main>
+
+  <footer class="footer"><div class="footer-brand"><span class="brand-mark">A</span><span><strong>THE ARCHIVE</strong><small>NBSC COURSE OUTPUT ARCHIVER</small></span></div><p>Preserving academic work. Making knowledge accessible.</p><span class="footer-copy">Prototype demonstration · Not an official NBSC service</span></footer>
+
+  <div class="modal-backdrop hidden" id="modal-backdrop">
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <button class="modal-close" id="modal-close" aria-label="Close">×</button>
+      <div id="modal-content"></div>
+    </section>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>
